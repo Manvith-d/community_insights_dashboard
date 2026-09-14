@@ -1,60 +1,68 @@
+# Community Insights Dashboard
 
-# Community Insights Dashboard — Child Welfare & Education
+**From program data to a clear picture of community impact.**
 
-An interactive Streamlit dashboard for NGOs to explore **beneficiaries, attendance, donations, and outcomes** across programs and regions.
-Includes **automated insights**: uses OpenAI if an API key is available, otherwise a **heuristic** narrative is generated.
+An interactive analytics application for child welfare and education programs. Explore beneficiaries, attendance, dropout, donations, program costs, and satisfaction across years, regions, and programs in one Streamlit workspace.
 
----
+![Dashboard KPI overview](assets/screenshots/kpis_overview.png)
 
-## Features
-- Upload/Filter data by **Year**, **Region**, **Program**
-- KPIs: **Total beneficiaries**, **Avg attendance**, **Avg satisfaction**, **Donations vs Cost**
-- Visuals: **Yearly trend**, **Region comparison**, **Program mix**, **Attendance vs Dropout**
-- **Automated insights** (OpenAI GPT-4 if key present; heuristic fallback otherwise)
+## What it does
 
----
+- Filters the bundled program dataset by year, region, and intervention.
+- Summarizes participation, average attendance, satisfaction, and the donation–cost balance.
+- Compares regional donations, beneficiary trends, program mix, and attendance versus dropout.
+- Includes deterministic insights and an optional OpenAI narrative integration.
 
-## Quickstart
-```bash
-git clone https://github.com/<your-username>/community_insights_dashboard.git
+## How it works
+
+```mermaid
+flowchart LR
+    A[Program CSV] --> B[Year / region / program filters]
+    B --> C[Pandas metrics]
+    C --> D[Plotly charts]
+    C --> E[Heuristic insights]
+    D --> F[Streamlit dashboard]
+    E --> F
+```
+
+## Technology
+
+| Layer | Tools |
+| --- | --- |
+| Interface | Streamlit |
+| Data processing | Python, Pandas |
+| Visualization | Plotly |
+| Optional narrative | OpenAI API |
+| Data | Bundled CSV sample |
+
+## Run locally
+
+```sh
+git clone https://github.com/Manvith-d/community_insights_dashboard.git
 cd community_insights_dashboard
-python3 -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-# Optional: enable OpenAI-generated insights
-# Add your key either as env var or Streamlit secret
-export OPENAI_API_KEY="sk-proj-..."
-# or put it in .streamlit/secrets.toml as OPENAI_API_KEY
-
 streamlit run app.py
 ```
----
 
-## 🖼️ Dashboard Preview
+On Windows, activate the environment with `.venv\Scripts\activate`.
 
-### 1️⃣ KPI Overview + Filters
-![KPI Overview and Filters](assets/screenshots/kpis_overview.png)
+The optional integration reads `OPENAI_API_KEY` from Streamlit secrets or the environment. Keep credentials outside version control. The current AI prompt does not pass computed dataset values, so use the charts and deterministic metrics as the quantitative source of truth; data-grounded AI narration is a next improvement.
 
-### 2️⃣ Program Mix + Attendance vs Dropout
-![Program Mix and Attendance vs Dropout](assets/screenshots/program_mix_attendance_dropout.png)
+## Explore the implementation
 
-### 3️⃣ Yearly Trend + Regional Donations
-![Yearly Trend and Regional Donations](assets/screenshots/trend_beneficiaries_donations.png)
+| Path | Purpose |
+| --- | --- |
+| `app.py` | Filters, page layout, chart assembly, and narrative integration |
+| `utils/metrics.py` | KPI calculations and heuristic insights |
+| `utils/charts.py` | Reusable Plotly chart helpers |
+| `assets/sample_data/community_data.csv` | Demonstration dataset |
+| `assets/screenshots/` | Project interface gallery |
 
-### 4️⃣ Automated Insights Section
-![Automated Insights](assets/screenshots/automated_insights.png)
+![Beneficiary and donation trends](assets/screenshots/trend_beneficiaries_donations.png)
 
----
-
-## Sample Data
-A realistic sample file is included at `assets/sample_data/community_data.csv` (2021–2024, 5 regions, 5 programs).
+This is a portfolio demonstration using the bundled dataset. Totals can combine records across reporting periods; they should not be interpreted as independently audited, deduplicated organization-wide impact.
 
 ---
-
-## Tech Stack
-- Streamlit, Pandas, Plotly
-- Optional: OpenAI (`gpt-4o-mini`) for AI narratives
-- Python 3.9+
-
-## License
-MIT
+Explore more work in [Manvith Reddy Dalli’s portfolio](https://manvith-reddy-dalli.roo7001.chatgpt.site/) · [LinkedIn](https://www.linkedin.com/in/manvith-reddy-dalli-38a06a257)
