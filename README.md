@@ -1,6 +1,16 @@
-# Community Insights Dashboard
+<p align="center"><img src="project-banner.svg" alt="COMMUNITY INSIGHTS: Make program data easier to explore and explain." width="100%"/></p>
 
-**From program data to a clear picture of community impact.**
+<h1 align="center">Community Insights</h1>
+
+<p align="center">Make program data easier to explore and explain.</p>
+
+<p align="center"><code>Python</code> &nbsp; <code>Streamlit</code> &nbsp; <code>Pandas</code> &nbsp; <code>Plotly</code></p>
+
+<p align="center"><a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#technology">Technology</a> · <a href="#run-locally">Run locally</a> · <a href="#explore-the-implementation">Explore the implementation</a></p>
+
+<table><tr><td width="33%" valign="top"><h3>Impact at a glance</h3><p>Beneficiaries, attendance, satisfaction, and funding balance.</p></td><td width="33%" valign="top"><h3>Explore the differences</h3><p>Compare regions, years, and program categories.</p></td><td width="33%" valign="top"><h3>From numbers to narrative</h3><p>Charts and deterministic insights guide interpretation.</p></td></tr></table>
+
+---
 
 An interactive analytics application for child welfare and education programs. Explore beneficiaries, attendance, dropout, donations, program costs, and satisfaction across years, regions, and programs in one Streamlit workspace.
 
@@ -15,15 +25,7 @@ An interactive analytics application for child welfare and education programs. E
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Program CSV] --> B[Year / region / program filters]
-    B --> C[Pandas metrics]
-    C --> D[Plotly charts]
-    C --> E[Heuristic insights]
-    D --> F[Streamlit dashboard]
-    E --> F
-```
+![Community Insights workflow](project-workflow.svg)
 
 ## Technology
 
@@ -60,9 +62,15 @@ The optional integration reads `OPENAI_API_KEY` from Streamlit secrets or the en
 | `assets/sample_data/community_data.csv` | Demonstration dataset |
 | `assets/screenshots/` | Project interface gallery |
 
+<details><summary><b>Explore the dashboard gallery</b></summary>
+
 ![Beneficiary and donation trends](assets/screenshots/trend_beneficiaries_donations.png)
+
+![Program mix and attendance](assets/screenshots/program_mix_attendance_dropout.png)
+
+</details>
 
 This is a portfolio demonstration using the bundled dataset. Totals can combine records across reporting periods; they should not be interpreted as independently audited, deduplicated organization-wide impact.
 
 ---
-Explore more work in [Manvith Reddy Dalli’s portfolio](https://manvith-reddy-dalli.roo7001.chatgpt.site/) · [LinkedIn](https://www.linkedin.com/in/manvith-reddy-dalli-38a06a257)
+Explore more work in [Manvith Reddy Dalli’s portfolio](https://manvith-d.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/manvith-reddy-dalli-38a06a257)
